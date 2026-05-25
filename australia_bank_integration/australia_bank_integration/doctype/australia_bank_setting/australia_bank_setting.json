@@ -377,7 +377,7 @@
  "modified": "2025-11-20 23:55:16.943886",
  "modified_by": "Administrator",
  "module": "Australia Bank Integration",
- "name": "Australia Bank Integration Setting",
+ "name": "Australia Bank Setting",
  "nsm_parent_field": "parent_airwallex_setting",
  "owner": "yemikudaisi@gmail.com",
  "permissions": [

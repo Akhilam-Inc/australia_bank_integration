@@ -1,4 +1,4 @@
-frappe.listview_settings["Australia Bank Integration Log"] = {
+frappe.listview_settings["Australia Bank Log"] = {
 	add_fields: ["status", "status_code", "method", "url"],
 	get_indicator: function (doc) {
 		if (doc.status) {
@@ -45,12 +45,12 @@ frappe.listview_settings["Australia Bank Integration Log"] = {
 	onload: function (listview) {
 		listview.page.add_menu_item(__("Clear All Logs"), function () {
 			frappe.confirm(
-				__("Are you sure you want to delete all Australia Bank Integration Logs?"),
+				__("Are you sure you want to delete all Australia Bank Logs?"),
 				function () {
 					frappe.call({
 						method: "frappe.desk.bulk_update.submit_cancel_or_update_docs",
 						args: {
-							doctype: "Australia Bank Integration Log",
+							doctype: "Australia Bank Log",
 							action: "delete",
 							docnames: listview.get_checked_items(true),
 						},

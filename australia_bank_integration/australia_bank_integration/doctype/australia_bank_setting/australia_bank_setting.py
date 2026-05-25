@@ -13,7 +13,7 @@ from frappe.utils.scheduler import is_scheduler_inactive
 from australia_bank_integration.airwallex.api.airwallex_authenticator import AirwallexAuthenticator
 
 
-class AustraliaBankIntegrationSetting(Document):
+class AustraliaBankSetting(Document):
 	# begin: auto-generated types
 	# This code is auto-generated. Do not modify anything in this block.
 

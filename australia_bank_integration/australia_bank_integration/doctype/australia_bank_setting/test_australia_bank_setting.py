@@ -5,5 +5,5 @@
 from frappe.tests.utils import FrappeTestCase
 
 
-class TestAustraliaBankIntegrationLog(FrappeTestCase):
+class TestAustraliaBankSetting(FrappeTestCase):
 	pass

@@ -1,0 +1,23 @@
+{
+ "app": "australia_bank_integration",
+ "bg_color": "gray",
+ "creation": "2026-05-25 00:57:41.353190",
+ "docstatus": 0,
+ "doctype": "Desktop Icon",
+ "hidden": 0,
+ "icon": "money-coins-1",
+ "icon_type": "Link",
+ "idx": 0,
+ "label": "Australia Bank Integration",
+ "link_to": "Australia Bank Integration",
+ "link_type": "Workspace Sidebar",
+ "logo_url": "/assets/australia_bank_integration/images/bank-integration.svg",
+ "modified": "2026-05-25 03:31:52.859063",
+ "modified_by": "Administrator",
+ "name": "Australia Bank Integration",
+ "owner": "Administrator",
+ "parent_icon": "ERPNext",
+ "restrict_removal": 0,
+ "roles": [],
+ "standard": 1
+}
