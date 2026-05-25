@@ -41,7 +41,7 @@ graph TB
 
 ## Scheduler Functions
 
-Located in `bank_integration/airwallex/scheduler.py`:
+Located in `australia_bank_integration/airwallex/scheduler.py`:
 
 ### `run_hourly_sync()`
 - Triggered every hour by Frappe scheduler
@@ -68,19 +68,19 @@ Located in `bank_integration/airwallex/scheduler.py`:
 ### 1. Trigger Phase
 ```python
 def run_hourly_sync():
-    setting = frappe.get_single("Bank Integration Setting")
+    setting = frappe.get_single("Australia Bank Integration Setting")
 
     # Check conditions
     if setting.enable_airwallex and \
        setting.sync_schedule == "Hourly" and \
        setting.sync_status != "In Progress":
-        sync_scheduled_transactions("Bank Integration Setting", "Hourly")
+        sync_scheduled_transactions("Australia Bank Integration Setting", "Hourly")
 ```
 
 ### 2. Date Calculation Phase
 ```python
 def sync_scheduled_transactions(setting_name, schedule_type):
-    setting = frappe.get_single("Bank Integration Setting")
+    setting = frappe.get_single("Australia Bank Integration Setting")
 
     # Prevent concurrent runs
     if setting.sync_status == "In Progress":
@@ -124,21 +124,21 @@ setting.db_set('sync_status', 'Completed')
 
 ## Configuration via hooks.py
 
-Schedules are configured in `bank_integration/hooks.py`:
+Schedules are configured in `australia_bank_integration/hooks.py`:
 
 ```python
 scheduler_events = {
     "hourly": [
-        "bank_integration.airwallex.scheduler.run_hourly_sync"
+        "australia_bank_integration.airwallex.scheduler.run_hourly_sync"
     ],
     "daily": [
-        "bank_integration.airwallex.scheduler.run_daily_sync"
+        "australia_bank_integration.airwallex.scheduler.run_daily_sync"
     ],
     "weekly": [
-        "bank_integration.airwallex.scheduler.run_weekly_sync"
+        "australia_bank_integration.airwallex.scheduler.run_weekly_sync"
     ],
     "monthly": [
-        "bank_integration.airwallex.scheduler.run_monthly_sync"
+        "australia_bank_integration.airwallex.scheduler.run_monthly_sync"
     ]
 }
 ```
@@ -146,12 +146,12 @@ scheduler_events = {
 ## Monitoring Scheduled Syncs
 
 ### Via UI
-- Check **Sync Status** in Bank Integration Setting
+- Check **Sync Status** in Australia Bank Integration Setting
 - View **Last Sync Date** to confirm recent execution
 - Monitor **Processed Records** counter
 
 ### Via Logs
-- Check **Bank Integration Log** for sync history
+- Check **Australia Bank Integration Log** for sync history
 - Review **Error Log** for failed syncs
 - Check Frappe scheduler logs: `bench --site [site-name] doctor`
 
@@ -170,7 +170,7 @@ bench --site [site-name] show-scheduler-status
 ```
 
 ### Sync Stuck "In Progress"
-- Manually reset status in Bank Integration Setting
+- Manually reset status in Australia Bank Integration Setting
 - Or click **Restart Sync** button
 
 ### Missed Syncs

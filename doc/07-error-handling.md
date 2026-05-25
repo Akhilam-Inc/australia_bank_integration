@@ -2,13 +2,13 @@
 
 ## Overview
 
-The Bank Integration App implements comprehensive error handling at multiple levels to ensure robust operation and easy troubleshooting.
+The Australia Bank Integration App implements comprehensive error handling at multiple levels to ensure robust operation and easy troubleshooting.
 
 ## Error Handling Layers
 
 ### 1. Configuration Validation
 
-**Location**: `bank_integration_setting.py` - `validate()` method
+**Location**: `australia_bank_integration_setting.py` - `validate()` method
 
 **Checks**:
 - At least one Airwallex client configured
@@ -152,9 +152,9 @@ except Exception as e:
 
 ## Error Logging
 
-### Bank Integration Log
+### Australia Bank Integration Log
 
-Custom logging via `bank_integration_log.py`:
+Custom logging via `australia_bank_integration_log.py`:
 
 ```python
 bi_log.create_log(
@@ -280,7 +280,7 @@ def update_sync_progress(self, processed, total, status="In Progress"):
 
 ### Check Sync Status
 ```python
-frappe.get_single("Bank Integration Setting").sync_status
+frappe.get_single("Australia Bank Integration Setting").sync_status
 ```
 
 ### View Recent Errors
@@ -311,7 +311,7 @@ HAVING count > 1;
 1. **Monitor Error Logs**: Review regularly for patterns
 2. **Test Credentials**: After any configuration change
 3. **Start Small**: Test with short date ranges first
-4. **Review Logs**: Check Bank Integration Log after each sync
+4. **Review Logs**: Check Australia Bank Integration Log after each sync
 5. **Handle Errors Gracefully**: Don't panic - most errors are recoverable
 6. **Document Issues**: Note error patterns for future reference
 7. **Update Regularly**: Keep app updated for bug fixes

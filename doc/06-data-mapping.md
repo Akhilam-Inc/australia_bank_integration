@@ -6,7 +6,7 @@ This document describes how Airwallex transaction data is mapped to ERPNext Bank
 
 ## Mapping Function
 
-The core mapping function is located in `bank_integration/airwallex/utils.py`:
+The core mapping function is located in `australia_bank_integration/airwallex/utils.py`:
 
 ```python
 def map_airwallex_to_erpnext(txn, bank_account)
@@ -182,7 +182,7 @@ A test function is provided:
 
 ```python
 def test_airwallex_mapping():
-    # bench execute bank_integration.bank_integration.airwallex.utils.test_airwallex_mapping
+    # bench execute australia_bank_integration.australia_bank_integration.airwallex.utils.test_airwallex_mapping
     airwallex_txn = { /* sample transaction */ }
 
     erpnext_txn = map_airwallex_to_erpnext(airwallex_txn, "Your Bank Account Name")
@@ -193,7 +193,7 @@ def test_airwallex_mapping():
 
 Run via:
 ```bash
-bench --site [site-name] execute bank_integration.bank_integration.airwallex.utils.test_airwallex_mapping
+bench --site [site-name] execute australia_bank_integration.australia_bank_integration.airwallex.utils.test_airwallex_mapping
 ```
 
 ## Best Practices

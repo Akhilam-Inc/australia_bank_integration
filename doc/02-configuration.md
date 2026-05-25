@@ -1,12 +1,12 @@
 # Configuration Guide
 
-## Bank Integration Setting
+## Australia Bank Integration Setting
 
-The Bank Integration Setting is a Single DocType that holds all configuration for the Airwallex integration.
+The Australia Bank Integration Setting is a Single DocType that holds all configuration for the Airwallex integration.
 
 ### Access
 
-Navigate to: **Bank Integration** workspace → **Bank Integration Setting**
+Navigate to: **Australia Bank Integration** workspace → **Australia Bank Integration Setting**
 
 ### Configuration Fields
 
@@ -63,7 +63,7 @@ Navigate to: **Bank Integration** workspace → **Bank Integration Setting**
 
 ### 1. Initial Configuration
 
-1. Navigate to **Bank Integration Setting**
+1. Navigate to **Australia Bank Integration Setting**
 2. Set the **API URL** (e.g., `https://api.airwallex.com`)
 3. Optionally enable **Enable Log** for detailed logging
 
@@ -123,5 +123,5 @@ For syncing historical transactions:
 2. **Match Currencies**: Ensure bank account currency matches transaction currencies
 3. **Start Small**: Begin with a short date range for manual sync to test
 4. **Monitor Progress**: Watch the sync progress percentage during operation
-5. **Check Logs**: Review Bank Integration Logs for any errors
+5. **Check Logs**: Review Australia Bank Integration Logs for any errors
 6. **Credential Security**: API keys are stored encrypted as password fields

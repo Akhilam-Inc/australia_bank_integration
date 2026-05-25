@@ -1,4 +1,4 @@
-# Bank Integration for ERPNext
+# Australia Bank Integration for ERPNext
 
 Automatically sync your bank transactions into ERPNext. Save hours of manual data entry, eliminate errors, and keep your financial records up-to-date in real-time.
 
@@ -89,20 +89,20 @@ That's it. The app handles everything automatically. Review your transactions in
 **Installation**  
 
 *Option 1: From ERPNext Marketplace*  
-Install directly from your ERPNext instance through the app marketplace. Search for "Bank Integration" and click install.
+Install directly from your ERPNext instance through the app marketplace. Search for "Australia Bank Integration" and click install.
 
 *Option 2: Manual Installation*  
 If you have access to your server, install using:
 ```bash
 bench get-app https://github.com/Akhilam-Inc/australia_bank_integration
-bench --site your-site-name install-app bank_integration
+bench --site your-site-name install-app australia_bank_integration
 ```
 
 **Configuration**  
 
 Once installed, follow our step-by-step configuration guide to connect your bank accounts:
 
-1. Open **Bank Integration Setting** in ERPNext
+1. Open **Australia Bank Integration Setting** in ERPNext
 2. Select your banking platform (Airwallex or Skript)
 3. Enter your bank credentials
 4. Link to your ERPNext bank accounts

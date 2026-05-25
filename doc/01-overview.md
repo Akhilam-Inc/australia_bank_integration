@@ -1,8 +1,8 @@
-# Bank Integration App - Overview
+# Australia Bank Integration App - Overview
 
 ## Introduction
 
-The Bank Integration App is a Frappe/ERPNext application that integrates with Airwallex to synchronize bank transactions automatically. This app enables seamless financial data flow from Airwallex into ERPNext's Bank Transaction doctype.
+The Australia Bank Integration App is a Frappe/ERPNext application that integrates with Airwallex to synchronize bank transactions automatically. This app enables seamless financial data flow from Airwallex into ERPNext's Bank Transaction doctype.
 
 ## Key Features
 
@@ -34,7 +34,7 @@ Manual synchronization for historical transactions:
 ## Architecture
 
 ```
-bank_integration/
+australia_bank_integration/
 ├── airwallex/
 │   ├── api/
 │   │   ├── base_api.py              # Base API class with auth & token management
@@ -43,11 +43,11 @@ bank_integration/
 │   ├── scheduler.py                 # Cron job handlers
 │   ├── transaction.py               # Sync logic
 │   └── utils.py                     # Data mapping utilities
-└── bank_integration/
+└── australia_bank_integration/
     └── doctype/
-        ├── bank_integration_setting/    # Main configuration doctype
+        ├── australia_bank_integration_setting/    # Main configuration doctype
         ├── airwallex_client/            # Client configuration (child table)
-        └── bank_integration_log/        # Sync logs
+        └── australia_bank_integration_log/        # Sync logs
 ```
 
 ## Data Flow

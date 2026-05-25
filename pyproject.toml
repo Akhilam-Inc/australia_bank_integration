@@ -1,5 +1,5 @@
 [project]
-name = "bank_integration"
+name = "australia_bank_integration"
 authors = [
     { name = "Akhilaminc", email = "raaj@akhilaminc.com"}
 ]

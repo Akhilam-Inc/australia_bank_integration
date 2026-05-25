@@ -1,3 +1,0 @@
-Airwallex
-Bank Integration
-Skript
