@@ -10,7 +10,7 @@
    "label": "Skript Transactions Trend"
   }
  ],
- "content": "[{\"id\":\"Wcdj0-u1ZM\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Australia Bank Integration</span>\",\"col\":12}},{\"id\":\"s24aob0YsU\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"D5CMdkAJ93\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Australia Bank Integration Setting\",\"col\":3}},{\"id\":\"puraCQwMz1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Australia Bank Integration Log\",\"col\":3}},{\"id\":\"TYhvjbcSb2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Documentation\",\"col\":3}}]",
+ "content": "[{\"id\":\"Wcdj0-u1ZM\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Australia Bank Integration</span>\",\"col\":12}},{\"id\":\"AWT-Chart-1\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Airwallex Transactions Trend\",\"col\":12}},{\"id\":\"AWT-Chart-2\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Skript Transactions Trend\",\"col\":12}},{\"id\":\"s24aob0YsU\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"awl8DV2FZ_\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Settings\",\"col\":3}},{\"id\":\"qDHwe3FC71\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Log\",\"col\":3}},{\"id\":\"ii7QQYTlBR\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Transactions\",\"col\":3}},{\"id\":\"8A7vA49w8N\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Documentation\",\"col\":3}}]",
  "creation": "2025-10-08 03:54:31.165478",
  "custom_blocks": [],
  "docstatus": 0,
@@ -23,7 +23,7 @@
  "is_hidden": 0,
  "label": "Australia Bank Integration",
  "links": [],
- "modified": "2026-05-26 12:28:14.380828",
+ "modified": "2026-05-26 04:27:02.755641",
  "modified_by": "Administrator",
  "module": "Australia Bank Integration",
  "name": "Australia Bank Integration",
@@ -37,24 +37,25 @@
  "shortcuts": [
   {
    "color": "Grey",
-   "doc_view": "New",
-   "label": "Bank Setting",
+   "doc_view": "List",
+   "label": "Settings",
    "link_to": "Australia Bank Setting",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Log",
+   "link_to": "Australia Bank Log",
    "stats_filter": "[]",
    "type": "DocType"
   },
   {
    "color": "Grey",
    "doc_view": "List",
-   "label": "Bank Log",
-   "link_to": "Australia Bank Log",
-   "stats_filter": "[]",
-   "type": "DocType"
-  },
-  {
-   "doc_view": "List",
    "label": "Transactions",
    "link_to": "Bank Transaction",
+   "stats_filter": "[]",
    "type": "DocType"
   },
   {
@@ -62,7 +63,7 @@
    "doc_view": "List",
    "label": "Documentation",
    "type": "URL",
-   "url": "/docs"
+   "url": "https://github.com/Akhilam-Inc/australia_bank_integration"
   }
  ],
  "title": "Australia Bank Integration",
