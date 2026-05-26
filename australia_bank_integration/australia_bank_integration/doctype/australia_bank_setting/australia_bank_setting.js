@@ -3,6 +3,53 @@
 
 frappe.ui.form.on("Australia Bank Setting", {
 	refresh: function (frm) {
+		if (
+			(frm.doc.enable_airwallex == 1 || frm.doc.enable_skript == 1) &&
+			frm.doc.sync_status !== "In Progress" &&
+			frm.doc.skript_sync_status !== "In Progress"
+		) {
+			frm.add_custom_button(
+				__("Sync Now"),
+				async function () {
+					const runAirwallex = frm.doc.enable_airwallex == 1;
+					const runSkript = frm.doc.enable_skript == 1;
+
+					if (!runAirwallex && !runSkript) {
+						frappe.msgprint(__("Enable Airwallex or Skript before syncing."));
+						return;
+					}
+
+					if (runAirwallex && (!frm.doc.from_date || !frm.doc.to_date)) {
+						frappe.msgprint(__("Set Airwallex From and To dates to run sync now."));
+						return;
+					}
+
+					if (runSkript && (!frm.doc.skript_from_date || !frm.doc.skript_to_date)) {
+						frappe.msgprint(__("Set Skript From and To dates to run sync now."));
+						return;
+					}
+
+					const providers = [];
+					if (runAirwallex) providers.push("Airwallex");
+					if (runSkript) providers.push("Skript");
+
+					frappe.confirm(
+						__("Start sync now for: {0}?", [providers.join(", ")]),
+						async function () {
+							if (runAirwallex) {
+								await frm.call("start_transaction_sync");
+							}
+							if (runSkript) {
+								await frm.call("start_skript_transaction_sync");
+							}
+							frm.reload_doc();
+						}
+					);
+				},
+				__("Actions")
+			);
+		}
+
 		// Add sync button if conditions are met
 		if (
 			frm.doc.sync_old_transactions &&

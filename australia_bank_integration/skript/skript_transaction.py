@@ -12,7 +12,7 @@ def sync_skript_transactions(setting_name, from_date=None, to_date=None):
 	"""
 	Sync Skript transactions for the configured consumer
 	"""
-	settings = frappe.get_doc("Australia Bank Integration Setting", setting_name)
+	settings = frappe.get_doc("Australia Bank Setting", setting_name)
 
 	if not settings.enable_skript:
 		frappe.logger().info("Skript integration is not enabled")
@@ -137,7 +137,7 @@ def sync_skript_transactions(setting_name, from_date=None, to_date=None):
 def sync_scheduled_transactions_skript(setting_name, schedule_type):
 	"""Sync transactions based on schedule type"""
 	try:
-		setting = frappe.get_single("Australia Bank Integration Setting")
+		setting = frappe.get_single("Australia Bank Setting")
 
 		# Check if sync is already in progress
 		if setting.skript_sync_status == "In Progress":
@@ -167,14 +167,14 @@ def sync_scheduled_transactions_skript(setting_name, schedule_type):
 		frappe.logger().info(f"Scheduled Skript {schedule_type} sync: {start_date} to {end_date}")
 
 		# Sync
-		sync_skript_transactions("Australia Bank Integration Setting", start_date, end_date)
+		sync_skript_transactions("Australia Bank Setting", start_date, end_date)
 
 		# Update status to completed
 		setting.db_set("skript_sync_status", "Completed")
 
 	except Exception as e:
 		try:
-			setting = frappe.get_single("Australia Bank Integration Setting")
+			setting = frappe.get_single("Australia Bank Setting")
 			setting.db_set("skript_sync_status", "Failed")
 		except Exception:
 			pass

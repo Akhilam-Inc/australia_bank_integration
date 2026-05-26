@@ -47,7 +47,7 @@ graph TB
 
 ### 1. User Configuration
 
-1. Navigate to **Australia Bank Integration Setting**
+1. Navigate to **Australia Bank Setting**
 2. Enable **Sync Old Transactions** checkbox
 3. Set **From Date** (start of date range)
 4. Set **To Date** (end of date range)
@@ -90,7 +90,7 @@ def start_transaction_sync(self):
 The job runs in the background, allowing the user to:
 - Continue working in ERPNext
 - Close the browser
-- Monitor progress from Australia Bank Integration Setting page
+- Monitor progress from Australia Bank Setting page
 
 ### 5. Progress Tracking
 
@@ -150,14 +150,14 @@ Upon completion, the user receives a notification with:
 ## Monitoring Progress
 
 ### Via UI
-Watch real-time updates in Australia Bank Integration Setting:
+Watch real-time updates in Australia Bank Setting:
 - **Sync Status**: Current status
 - **Processed Records**: Count of processed transactions
 - **Total Records**: Estimated total (may update during sync)
 - **Sync Progress**: Percentage complete
 
 ### Via Logs
-- **Australia Bank Integration Log**: Detailed sync events
+- **Australia Bank Log**: Detailed sync events
 - **Error Log**: Any errors encountered
 - **Bank Transaction**: Created transaction records
 

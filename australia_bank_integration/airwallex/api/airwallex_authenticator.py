@@ -109,8 +109,8 @@ class AirwallexAuthenticator(AirwallexBase):
 	def _get_client_doc(self):
 		"""Get the Airwallex Client document for this client_id"""
 		try:
-			# Get the Australia Bank Integration Setting document
-			settings = frappe.get_single("Australia Bank Integration Setting")
+			# Get the Australia Bank Setting document
+			settings = frappe.get_single("Australia Bank Setting")
 
 			# Find the client with matching client_id
 			for client in settings.airwallex_clients:

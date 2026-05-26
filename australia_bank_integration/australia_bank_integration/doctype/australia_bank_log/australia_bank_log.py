@@ -52,7 +52,7 @@ def create_log(message, status="Info", response=None, method=None, payload=None,
 	try:
 		log = frappe.get_doc(
 			{
-				"doctype": "Australia Bank Integration Log",
+				"doctype": "Australia Bank Log",
 				"status": status,
 				"message": message,
 				"response_data": response,
@@ -65,4 +65,4 @@ def create_log(message, status="Info", response=None, method=None, payload=None,
 		log.insert(ignore_permissions=True)
 
 	except Exception as e:
-		frappe.log_error(message=str(e), title="Australia Bank Integration Log Creation Error")
+		frappe.log_error(message=str(e), title="Australia Bank Log Creation Error")

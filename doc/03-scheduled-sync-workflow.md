@@ -68,19 +68,19 @@ Located in `australia_bank_integration/airwallex/scheduler.py`:
 ### 1. Trigger Phase
 ```python
 def run_hourly_sync():
-    setting = frappe.get_single("Australia Bank Integration Setting")
+    setting = frappe.get_single("Australia Bank Setting")
 
     # Check conditions
     if setting.enable_airwallex and \
        setting.sync_schedule == "Hourly" and \
        setting.sync_status != "In Progress":
-        sync_scheduled_transactions("Australia Bank Integration Setting", "Hourly")
+        sync_scheduled_transactions("Australia Bank Setting", "Hourly")
 ```
 
 ### 2. Date Calculation Phase
 ```python
 def sync_scheduled_transactions(setting_name, schedule_type):
-    setting = frappe.get_single("Australia Bank Integration Setting")
+    setting = frappe.get_single("Australia Bank Setting")
 
     # Prevent concurrent runs
     if setting.sync_status == "In Progress":
@@ -146,12 +146,12 @@ scheduler_events = {
 ## Monitoring Scheduled Syncs
 
 ### Via UI
-- Check **Sync Status** in Australia Bank Integration Setting
+- Check **Sync Status** in Australia Bank Setting
 - View **Last Sync Date** to confirm recent execution
 - Monitor **Processed Records** counter
 
 ### Via Logs
-- Check **Australia Bank Integration Log** for sync history
+- Check **Australia Bank Log** for sync history
 - Review **Error Log** for failed syncs
 - Check Frappe scheduler logs: `bench --site [site-name] doctor`
 
@@ -170,7 +170,7 @@ bench --site [site-name] show-scheduler-status
 ```
 
 ### Sync Stuck "In Progress"
-- Manually reset status in Australia Bank Integration Setting
+- Manually reset status in Australia Bank Setting
 - Or click **Restart Sync** button
 
 ### Missed Syncs

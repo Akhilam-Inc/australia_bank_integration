@@ -152,7 +152,7 @@ except Exception as e:
 
 ## Error Logging
 
-### Australia Bank Integration Log
+### Australia Bank Log
 
 Custom logging via `australia_bank_integration_log.py`:
 
@@ -280,7 +280,7 @@ def update_sync_progress(self, processed, total, status="In Progress"):
 
 ### Check Sync Status
 ```python
-frappe.get_single("Australia Bank Integration Setting").sync_status
+frappe.get_single("Australia Bank Setting").sync_status
 ```
 
 ### View Recent Errors
@@ -311,7 +311,7 @@ HAVING count > 1;
 1. **Monitor Error Logs**: Review regularly for patterns
 2. **Test Credentials**: After any configuration change
 3. **Start Small**: Test with short date ranges first
-4. **Review Logs**: Check Australia Bank Integration Log after each sync
+4. **Review Logs**: Check Australia Bank Log after each sync
 5. **Handle Errors Gracefully**: Don't panic - most errors are recoverable
 6. **Document Issues**: Note error patterns for future reference
 7. **Update Regularly**: Keep app updated for bug fixes

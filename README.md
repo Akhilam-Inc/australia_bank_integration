@@ -102,7 +102,7 @@ bench --site your-site-name install-app australia_bank_integration
 
 Once installed, follow our step-by-step configuration guide to connect your bank accounts:
 
-1. Open **Australia Bank Integration Setting** in ERPNext
+1. Open **Australia Bank Setting** in ERPNext
 2. Select your banking platform (Airwallex or Skript)
 3. Enter your bank credentials
 4. Link to your ERPNext bank accounts

@@ -6,14 +6,14 @@ from australia_bank_integration.skript.skript_transaction import sync_scheduled_
 def run_hourly_skript_sync():
 	"""Run hourly sync for Skript if enabled"""
 	try:
-		setting = frappe.get_single("Australia Bank Integration Setting")
+		setting = frappe.get_single("Australia Bank Setting")
 
 		if (
 			setting.enable_skript
 			and setting.skript_sync_schedule == "Hourly"
 			and setting.skript_sync_status != "In Progress"
 		):
-			sync_scheduled_transactions_skript("Australia Bank Integration Setting", "Hourly")
+			sync_scheduled_transactions_skript("Australia Bank Setting", "Hourly")
 
 	except Exception:
 		frappe.log_error(frappe.get_traceback(), "Skript Hourly Sync Error")
@@ -22,14 +22,14 @@ def run_hourly_skript_sync():
 def run_daily_skript_sync():
 	"""Run daily sync for Skript if enabled"""
 	try:
-		setting = frappe.get_single("Australia Bank Integration Setting")
+		setting = frappe.get_single("Australia Bank Setting")
 
 		if (
 			setting.enable_skript
 			and setting.skript_sync_schedule == "Daily"
 			and setting.skript_sync_status != "In Progress"
 		):
-			sync_scheduled_transactions_skript("Australia Bank Integration Setting", "Daily")
+			sync_scheduled_transactions_skript("Australia Bank Setting", "Daily")
 
 	except Exception:
 		frappe.log_error(frappe.get_traceback(), "Skript Daily Sync Error")
@@ -38,14 +38,14 @@ def run_daily_skript_sync():
 def run_weekly_skript_sync():
 	"""Run weekly sync for Skript if enabled"""
 	try:
-		setting = frappe.get_single("Australia Bank Integration Setting")
+		setting = frappe.get_single("Australia Bank Setting")
 
 		if (
 			setting.enable_skript
 			and setting.skript_sync_schedule == "Weekly"
 			and setting.skript_sync_status != "In Progress"
 		):
-			sync_scheduled_transactions_skript("Australia Bank Integration Setting", "Weekly")
+			sync_scheduled_transactions_skript("Australia Bank Setting", "Weekly")
 
 	except Exception:
 		frappe.log_error(frappe.get_traceback(), "Skript Weekly Sync Error")
@@ -54,14 +54,14 @@ def run_weekly_skript_sync():
 def run_monthly_skript_sync():
 	"""Run monthly sync for Skript if enabled"""
 	try:
-		setting = frappe.get_single("Australia Bank Integration Setting")
+		setting = frappe.get_single("Australia Bank Setting")
 
 		if (
 			setting.enable_skript
 			and setting.skript_sync_schedule == "Monthly"
 			and setting.skript_sync_status != "In Progress"
 		):
-			sync_scheduled_transactions_skript("Australia Bank Integration Setting", "Monthly")
+			sync_scheduled_transactions_skript("Australia Bank Setting", "Monthly")
 
 	except Exception:
 		frappe.log_error(frappe.get_traceback(), "Skript Monthly Sync Error")

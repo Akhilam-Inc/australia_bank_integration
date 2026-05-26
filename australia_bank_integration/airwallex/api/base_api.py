@@ -27,7 +27,7 @@ class AirwallexBase:
 			self.api_url = api_url or self._get_api_url()
 		else:
 			# Fallback to first client for backward compatibility
-			settings = frappe.get_single("Australia Bank Integration Setting")
+			settings = frappe.get_single("Australia Bank Setting")
 			if settings.airwallex_clients:
 				first_client = settings.airwallex_clients[0]
 				self.client_id = first_client.airwallex_client_id
@@ -292,7 +292,7 @@ class AirwallexBase:
 			status_string = "Success" if str(status).startswith("2") else "Error"
 			log = frappe.get_doc(
 				{
-					"doctype": "Australia Bank Integration Log",
+					"doctype": "Australia Bank Log",
 					"status": str(status_string),
 					"message": str(message),
 					"response_data": str(response) if response else "",
@@ -308,13 +308,13 @@ class AirwallexBase:
 				return log
 
 		except Exception as e:
-			frappe.log_error(message=str(e), title="Australia Bank Integration Log Creation Error")
+			frappe.log_error(message=str(e), title="Australia Bank Log Creation Error")
 			return None
 
 	def _get_api_url(self):
 		"""Get API URL from settings"""
 		try:
-			settings = frappe.get_single("Australia Bank Integration Setting")
+			settings = frappe.get_single("Australia Bank Setting")
 			return settings.api_url or "https://api.airwallex.com"
 		except Exception:
 			return "https://api.airwallex.com"

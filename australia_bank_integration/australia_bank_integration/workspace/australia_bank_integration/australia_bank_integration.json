@@ -1,6 +1,15 @@
 {
- "charts": [],
- "content": "[{\"id\":\"Wcdj0-u1ZM\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Australia Bank Integration</span>\",\"col\":12}},{\"id\":\"s24aob0YsU\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"D5CMdkAJ93\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Australia Bank Integration Setting\",\"col\":3}},{\"id\":\"puraCQwMz1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Australia Bank Integration Log\",\"col\":3}},{\"id\":\"TYhvjbcSb2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Documentation\",\"col\":3}}]",
+ "charts": [
+  {
+   "chart_name": "Airwallex Transactions Trend",
+   "label": "Airwallex Transactions"
+  },
+  {
+   "chart_name": "Skript Transactions Trend",
+   "label": "Skript Transactions"
+  }
+ ],
+ "content": "[{\"id\":\"Wcdj0-u1ZM\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Australia Bank Integration</span>\",\"col\":12}},{\"id\":\"s24aob0YsU\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"airwallexChart\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Airwallex Transactions\",\"col\":6}},{\"id\":\"skriptChart\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Skript Transactions\",\"col\":6}},{\"id\":\"D5CMdkAJ93\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Australia Bank Setting\",\"col\":4}},{\"id\":\"puraCQwMz1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Australia Bank Log\",\"col\":4}},{\"id\":\"TYhvjbcSb2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Documentation\",\"col\":4}}]",
  "creation": "2025-10-08 03:54:31.165478",
  "custom_blocks": [],
  "docstatus": 0,
@@ -43,8 +52,8 @@
   {
    "color": "Grey",
    "doc_view": "List",
-   "label": "Australia Bank Integration Log",
-   "link_to": "Australia Bank Integration Log",
+   "label": "Australia Bank Log",
+   "link_to": "Australia Bank Log",
    "stats_filter": "[]",
    "type": "DocType"
   }

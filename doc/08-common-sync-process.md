@@ -93,10 +93,10 @@ graph TB
 **Parameters**:
 - `from_date`: Start date for sync
 - `to_date`: End date for sync
-- `setting_name`: Name of Australia Bank Integration Setting doc (typically "Australia Bank Integration Setting")
+- `setting_name`: Name of Australia Bank Setting doc (typically "Australia Bank Setting")
 
 **Process**:
-1. Load Australia Bank Integration Setting
+1. Load Australia Bank Setting
 2. Validate clients are configured
 3. Convert dates to ISO8601 format
 4. Loop through each configured client
@@ -115,7 +115,7 @@ graph TB
 - `client`: Airwallex Client child doc
 - `from_date_iso`: ISO8601 formatted start date
 - `to_date_iso`: ISO8601 formatted end date
-- `settings`: Australia Bank Integration Setting doc
+- `settings`: Australia Bank Setting doc
 
 **Process**:
 1. Initialize `FinancialTransactions` API client
@@ -300,9 +300,9 @@ frappe.publish_realtime(
 
 **Delivery**:
 - Console log
-- Australia Bank Integration Log
+- Australia Bank Log
 - Real-time notification to user
-- Status fields in Australia Bank Integration Setting
+- Status fields in Australia Bank Setting
 
 ## Performance Considerations
 
@@ -324,7 +324,7 @@ frappe.publish_realtime(
 ## Best Practices
 
 1. **Monitor Progress**: Watch real-time updates during first few syncs
-2. **Review Logs**: Check Australia Bank Integration Log after completion
+2. **Review Logs**: Check Australia Bank Log after completion
 3. **Validate Results**: Spot-check created Bank Transactions
 4. **Check Counters**: Ensure processed = created + skipped + errors
 5. **Investigate Errors**: Review Error Log for failed transactions

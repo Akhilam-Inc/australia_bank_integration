@@ -67,6 +67,7 @@ def map_airwallex_to_erpnext(txn, bank_account):
 		"reference_number": txn.get("batch_id", ""),
 		"transaction_id": txn.get("id"),
 		"transaction_type": txn.get("transaction_type", ""),
+		"integration_source": "Airwallex",
 		"deposit": amount if is_deposit else 0,
 		"withdrawal": abs(amount) if not is_deposit else 0,  # Use abs() for withdrawal amounts
 		"airwallex_source_type": txn.get("source_type", ""),

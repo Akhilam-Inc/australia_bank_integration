@@ -475,7 +475,7 @@ class AustraliaBankSetting(Document):
 			# Get existing Skript Account child records from database
 			existing_accounts = frappe.get_all(
 				"Skript Account",
-				filters={"parent": self.name, "parenttype": "Australia Bank Integration Setting"},
+				filters={"parent": self.name, "parenttype": "Australia Bank Setting"},
 				fields=["name", "account_id", "bank_account"],
 			)
 			existing_map = {acc.account_id: acc for acc in existing_accounts}
@@ -510,7 +510,7 @@ class AustraliaBankSetting(Document):
 						{
 							"doctype": "Skript Account",
 							"parent": self.name,
-							"parenttype": "Australia Bank Integration Setting",
+							"parenttype": "Australia Bank Setting",
 							"parentfield": "skript_accounts",
 							"account_id": account_id,
 							"display_name": display_name,
@@ -686,7 +686,7 @@ class AustraliaBankSetting(Document):
 
 		# Use db_set to avoid document modified conflicts
 		frappe.db.set_value(
-			"Australia Bank Integration Setting",
+			"Australia Bank Setting",
 			self.name,
 			{
 				"skript_processed_records": processed,

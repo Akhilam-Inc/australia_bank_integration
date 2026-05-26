@@ -141,7 +141,7 @@ class SkriptBase:
 
 			log = frappe.get_doc(
 				{
-					"doctype": "Australia Bank Integration Log",
+					"doctype": "Australia Bank Log",
 					"status": status_string,
 					"message": str(message),
 					"response_data": str(response) if response else "",

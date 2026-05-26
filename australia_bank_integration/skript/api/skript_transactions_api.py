@@ -97,7 +97,7 @@ def test_get_transactions():
 	Test function to fetch transactions
 	Usage: bench execute australia_bank_integration.skript.api.transactions.test_get_transactions
 	"""
-	settings = frappe.get_single("Australia Bank Integration Setting")
+	settings = frappe.get_single("Australia Bank Setting")
 
 	if not settings.enable_skript:
 		print("Skript is not enabled")

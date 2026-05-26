@@ -27,9 +27,8 @@ def map_skript_to_erpnext(skript_txn, bank_account):
 		"description": skript_txn.get("description", ""),
 		"reference_number": skript_txn.get("reference", ""),
 		"transaction_type": skript_txn.get("type", ""),
-		# Note: If you add custom fields to Bank Transaction for Skript metadata,
-		# uncomment and use these:
-		# "skript_account_id": skript_txn.get('accountId'),
+		"integration_source": "Skript",
+		"skript_account_id": skript_txn.get("accountId", ""),
 		# "skript_data_holder": skript_txn.get('dataHolderName'),
 	}
 

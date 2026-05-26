@@ -52,9 +52,21 @@
    "link_type": "URL",
    "show_arrow": 0,
    "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "money-coins-1",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Transactions",
+   "link_to": "Bank Transaction",
+   "link_type": "DocType",
+   "show_arrow": 0,
+   "type": "Link"
   }
  ],
- "modified": "2026-05-25 03:31:27.575644",
+ "modified": "2026-05-25 21:49:19.288709",
  "modified_by": "Administrator",
  "module": "Australia Bank Integration",
  "name": "Australia Bank Integration",

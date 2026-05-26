@@ -84,7 +84,7 @@ def test_get_transactions_with_dates():
 	import pytz
 
 	# Get settings to use the helper method
-	settings = frappe.get_single("Australia Bank Integration Setting")
+	settings = frappe.get_single("Australia Bank Setting")
 
 	# Test with recent dates in local timezone
 	local_tz = pytz.timezone(frappe.utils.get_system_timezone())
@@ -128,7 +128,7 @@ def test_token_refresh():
 	from australia_bank_integration.airwallex.api.airwallex_authenticator import AirwallexAuthenticator
 
 	# Get first client settings
-	settings = frappe.get_single("Australia Bank Integration Setting")
+	settings = frappe.get_single("Australia Bank Setting")
 	if not settings.airwallex_clients:
 		print("No clients configured")
 		return

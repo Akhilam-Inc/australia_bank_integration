@@ -16,7 +16,7 @@ Tokens are stored in the database rather than in-memory cache:
 - **Advantage**: Persist across server restarts
 - **Advantage**: Shared across multiple workers/processes
 - **Advantage**: Better auditability
-- **Location**: `Australia Bank Integration Setting` doctype
+- **Location**: `Australia Bank Setting` doctype
 
 ### Token Fields
 
@@ -157,7 +157,7 @@ def authenticate_and_cache_token(self):
 **Process**:
 1. Call Airwallex authentication endpoint
 2. Extract token and expiry from response
-3. Save to database (Australia Bank Integration Setting)
+3. Save to database (Australia Bank Setting)
 4. Commit transaction
 5. Return token
 

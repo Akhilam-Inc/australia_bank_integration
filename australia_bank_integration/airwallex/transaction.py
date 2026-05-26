@@ -6,12 +6,14 @@ import frappe
 from australia_bank_integration.airwallex.api.base_api import AirwallexAPIError  # Add this import
 from australia_bank_integration.airwallex.api.financial_transactions import FinancialTransactions
 from australia_bank_integration.airwallex.utils import map_airwallex_to_erpnext
-from australia_bank_integration.australia_bank_integration.doctype.australia_bank_integration_log import australia_bank_integration_log as bi_log
+from australia_bank_integration.australia_bank_integration.doctype.australia_bank_log import (
+	australia_bank_log as bi_log,
+)
 
 
 def sync_transactions(from_date, to_date, setting_name):
 	"""Sync transactions for all configured clients"""
-	settings = frappe.get_doc("Australia Bank Integration Setting", setting_name)
+	settings = frappe.get_doc("Australia Bank Setting", setting_name)
 
 	if not settings.airwallex_clients:
 		frappe.throw("No Airwallex clients configured")
@@ -51,7 +53,7 @@ def sync_transactions(from_date, to_date, setting_name):
 
 			frappe.log_error(message=error_message, title=error_title)
 
-			# Also log to Australia Bank Integration Log
+			# Also log to Australia Bank Log
 			try:
 				bi_log.create_log(
 					f"Sync failed for client {client.airwallex_client_id}: {str(e)[:200]}", status="Error"
@@ -185,7 +187,7 @@ def sync_scheduled_transactions(setting_name, schedule_type):
 
 	try:
 		# For single doctype, use get_single instead of get_doc
-		setting = frappe.get_single("Australia Bank Integration Setting")
+		setting = frappe.get_single("Australia Bank Setting")
 
 		# Check if sync is already in progress
 		if setting.sync_status == "In Progress":
@@ -230,7 +232,7 @@ def sync_scheduled_transactions(setting_name, schedule_type):
 
 		# Use the existing sync function with calculated dates
 		# Pass the doctype name since it's a single doctype
-		sync_transactions(start_date, end_date, "Australia Bank Integration Setting")
+		sync_transactions(start_date, end_date, "Australia Bank Setting")
 
 		# Update last sync date on successful completion
 		setting.db_set("last_sync_date", frappe.utils.now())
@@ -239,7 +241,7 @@ def sync_scheduled_transactions(setting_name, schedule_type):
 	except Exception as e:
 		# Make sure to reset status on error
 		try:
-			setting = frappe.get_single("Australia Bank Integration Setting")
+			setting = frappe.get_single("Australia Bank Setting")
 			setting.db_set("sync_status", "Failed")
 		except Exception:
 			pass

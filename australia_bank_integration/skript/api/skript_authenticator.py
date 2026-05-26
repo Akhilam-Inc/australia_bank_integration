@@ -23,7 +23,7 @@ class SkriptAuthenticator(SkriptBase):
 				return {"access_token": cached_token}
 
 			# Get token URL from settings
-			settings = frappe.get_single("Australia Bank Integration Setting")
+			settings = frappe.get_single("Australia Bank Setting")
 			token_url = settings.skript_access_token_url
 
 			if not token_url:
@@ -89,7 +89,7 @@ class SkriptAuthenticator(SkriptBase):
 	def _create_token_log(self, status, message, response=None, url=None, request_data=None):
 		"""Create log entry for token requests"""
 		try:
-			settings = frappe.get_single("Australia Bank Integration Setting")
+			settings = frappe.get_single("Australia Bank Setting")
 			if not settings.enable_log:
 				return
 
@@ -123,7 +123,7 @@ class SkriptAuthenticator(SkriptBase):
 
 			log = frappe.get_doc(
 				{
-					"doctype": "Australia Bank Integration Log",
+					"doctype": "Australia Bank Log",
 					"status": status_string,
 					"message": f"Skript OAuth Token: {message}",
 					"response_data": response_str,
@@ -139,9 +139,9 @@ class SkriptAuthenticator(SkriptBase):
 			frappe.log_error(f"Token log creation error: {e!s}", "Skript Token Log Error")
 
 	def _get_cached_token_from_db(self):
-		"""Get cached token from Australia Bank Integration Setting"""
+		"""Get cached token from Australia Bank Setting"""
 		try:
-			settings = frappe.get_single("Australia Bank Integration Setting")
+			settings = frappe.get_single("Australia Bank Setting")
 
 			if settings.skript_access_token and settings.skript_token_expiry:
 				token_expiry = frappe.utils.get_datetime(settings.skript_token_expiry)
@@ -159,9 +159,9 @@ class SkriptAuthenticator(SkriptBase):
 			return None
 
 	def _cache_token_to_db(self, token_data):
-		"""Cache token to Australia Bank Integration Setting"""
+		"""Cache token to Australia Bank Setting"""
 		try:
-			settings = frappe.get_single("Australia Bank Integration Setting")
+			settings = frappe.get_single("Australia Bank Setting")
 
 			# Calculate expiry
 			expires_in = token_data.get("expires_in", 3600)  # Default 1 hour
@@ -178,7 +178,7 @@ class SkriptAuthenticator(SkriptBase):
 	def clear_cached_token(self):
 		"""Clear cached token"""
 		try:
-			settings = frappe.get_single("Australia Bank Integration Setting")
+			settings = frappe.get_single("Australia Bank Setting")
 			settings.db_set("skript_access_token", None)
 			settings.db_set("skript_token_expiry", None)
 			frappe.db.commit()

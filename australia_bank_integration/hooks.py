@@ -251,11 +251,17 @@ fixtures = [
 				"name",
 				"in",
 				[
+					"Bank Transaction-custom_integration_source",
+					"Bank Transaction-custom_skript_account_id",
 					"Bank Transaction-custom_airwallex_source_type",
 					"Bank Transaction-custom_airwallex_source_id",
 				],
 			]
 		],
-	}
+	},
+	{
+		"doctype": "Dashboard Chart",
+		"filters": [["name", "in", ["Airwallex Transactions Trend", "Skript Transactions Trend"]]],
+	},
 ]
 export_python_type_annotations = True
